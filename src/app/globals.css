@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* PROPSPEED × AERA · tokens da campanha (Creative Lock V02).
+   Oficiais: Propspeed Blue #41C0F0 e Propspeed Gold #FDDD2A.
+   Extensões de campanha: Deep Ocean, Electric Blue, Ice White. */
+:root {
+  --background: #04162c;
+  --foreground: #f5f8fa;
+  --muted: #9fb3c8;
+  --gold: #fddd2a;
+  --ps-blue: #41c0f0;
+  --electric: #0047ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-ps-blue: var(--ps-blue);
+  --color-electric: var(--electric);
+  --font-sans: var(--font-work-sans);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-work-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--background);
+}
+
+:where(a, button, [role="button"]):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Selo da campanha: única peça em caixa alta. */
+.seal {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.micro {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Placeholder honesto de material oficial ainda ausente. */
+.ph {
+  border: 1px dashed color-mix(in srgb, var(--foreground) 45%, transparent);
+  color: var(--muted);
+}
+
+/* Legibilidade do texto sobre foto, sem blur. */
+.scrim-b {
+  background: linear-gradient(180deg, transparent 35%, rgba(4, 22, 44, 0.72) 100%);
+}
+.scrim-t {
+  background: linear-gradient(0deg, transparent 50%, rgba(4, 22, 44, 0.55) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

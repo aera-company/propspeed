@@ -1,0 +1,65 @@
+// Copy EN (principal) + PT-BR equivalente. Fonte: production/CREATIVE_LOCK_V02.md.
+// Status de cada linha em research/claims/CLAIMS_REGISTER.md. Sem travessões.
+export type Lang = "en" | "pt";
+
+export const COPY = {
+  en: {
+    tag: "Independent campaign concept",
+    seal: "Performance runs deep.",
+    sub: "The advantage begins below the waterline.",
+    scroll: "Scroll to go below",
+    sciTitle: "The power beneath.",
+    sciBody: "Foul-release engineering for everything below the waterline.",
+    sciFacts: ["Biocide free.", "Foul-release, not antifoul."],
+    sciSource: "Official Propspeed wording, propspeed.com, accessed 08 Dec 2026.",
+    freLabel: "Freedom",
+    freTitle: "Less growth. More ocean.",
+    freNote: "Alternative line under technical review: Less drag. More ocean.",
+    pwrLabel: "Commercial & offshore",
+    pwrTitle: "Engineered to go further.",
+    pwrBody: "Protection for vessels that never stop.",
+    proofLabel: "Proof",
+    proofPh: "Official cases with source. Hidden until validated.",
+    proLabel: "Protection",
+    proTitle: "Beyond the propeller.",
+    proBody: "Metals, lights, sensors and surfaces.",
+    proPh: "Official packshot pending",
+    ctaTitle: "Find a Propspeed applicator.",
+    ctaBtn: "Demo only · official route to be validated",
+    endCredit: "Independent campaign concept by AERA. Not an official Propspeed communication.",
+    logoPh: "Propspeed® official logo",
+  },
+  pt: {
+    tag: "Conceito de campanha independente",
+    seal: "Performance runs deep.",
+    sub: "A vantagem começa abaixo da linha d'água.",
+    scroll: "Role para descer",
+    sciTitle: "O poder que vem de baixo.",
+    sciBody: "Engenharia foul-release para tudo abaixo da linha d'água.",
+    sciFacts: ["Sem biocida.", "Foul-release, não antifouling."],
+    sciSource: "Redação oficial Propspeed, propspeed.com, acesso em 08/12/2026.",
+    freLabel: "Freedom",
+    freTitle: "Menos incrustação. Mais oceano.",
+    freNote: "Linha alternativa em revisão técnica: Mais oceano. Menos resistência.",
+    pwrLabel: "Comercial e offshore",
+    pwrTitle: "Feito para ir mais longe.",
+    pwrBody: "Proteção para quem não para.",
+    proofLabel: "Prova",
+    proofPh: "Cases oficiais com fonte. Oculto até validar.",
+    proLabel: "Protection",
+    proTitle: "Além da hélice.",
+    proBody: "Metais, luzes, sensores e superfícies.",
+    proPh: "Packshot oficial pendente",
+    ctaTitle: "Encontre um aplicador Propspeed.",
+    ctaBtn: "Só demonstração · rota oficial a validar",
+    endCredit: "Conceito de campanha independente da AERA. Não é comunicação oficial da Propspeed.",
+    logoPh: "Logo oficial Propspeed®",
+  },
+} as const;
+
+// Linha oficial verificada (ver research/brand-official/PROPSPEED_OFFICIAL_FACTS_2026-12-08.md).
+export const PRODUCTS = [
+  { name: "Propspeed®", en: "Propellers, shafts, rudders, drives", pt: "Hélices, eixos, lemes, rabetas" },
+  { name: "Lightspeed™", en: "Underwater lights", pt: "Luzes subaquáticas" },
+  { name: "Foulfree™", en: "Transducers and multi-surface", pt: "Transdutores e multissuperfícies" },
+];
