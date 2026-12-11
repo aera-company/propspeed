@@ -3,9 +3,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Sequence } from "./Sequence";
+import { HeroR5 } from "./HeroR5";
 import { COPY, PRODUCTS, type Lang } from "@/lib/copy";
 import { AnimatedSection, AnimatedItem } from "@/components/ui/AnimatedSection";
 
+// V03 · abertura R5 (HeroR5: hélice suja parada → gira com o scroll → limpa amarela + selo).
 // Greybox V01 · Gate 03. Mapa: 01–05 sequência presa (hero fixa; SCI, Science, Freedom e
 // Power entram por cima, descendo ou na horizontal)
 // · 06 Proof (oculto) · 07 Protection (placeholder) · 08 CTA (demo) · 09 end card.
@@ -39,7 +41,8 @@ export function CampaignPage() {
       </header>
 
       <main lang={lang === "en" ? "en" : "pt-BR"}>
-        <Sequence lang={lang} />
+        <HeroR5 lang={lang} />
+        <Sequence lang={lang} introCopy={false} />
 
         {/* 06 · Proof: oculto no produto final até haver case oficial com fonte */}
         <section className="px-[6vw] py-[12vh]">

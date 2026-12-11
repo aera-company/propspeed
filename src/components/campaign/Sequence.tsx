@@ -37,7 +37,8 @@ function inner(enter: Enter, r: number) {
   return `translate3d(${r * 50}%, 0, 0)`;
 }
 
-export function Sequence({ lang }: { lang: Lang }) {
+// introCopy=false: a abertura R5 já disse o selo; a primeira camada entra só como imagem.
+export function Sequence({ lang, introCopy = true }: { lang: Lang; introCopy?: boolean }) {
   const c = COPY[lang];
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
 
@@ -53,7 +54,7 @@ export function Sequence({ lang }: { lang: Lang }) {
       name: "fre",
       label: "Over-under view of a yacht stern with yellow coated running gear",
       scrim: "scrim-t",
-      copy: (
+      copy: !introCopy ? null : (
         <div className="absolute left-[6vw] top-[14vh] w-[88vw] md:left-auto md:right-[6vw] md:top-[16vh] md:w-[46vw] md:text-right">
           <p className="micro mb-5 text-foreground/80">{c.tag}</p>
           <h1 className="seal text-[clamp(40px,5.4vw,96px)]">{c.seal}</h1>
