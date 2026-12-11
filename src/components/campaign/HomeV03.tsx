@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { HeroReveal } from "@/components/campaign/HeroReveal";
-import { Editorial } from "@/components/campaign/Editorial";
 import { EditorialR2 } from "@/components/campaign/EditorialR2";
 import type { Lang } from "@/lib/copy";
 
@@ -26,7 +25,6 @@ export function HomeV03() {
       <main id="top" lang={lang === "en" ? "en" : "pt-BR"}>
         <HeroReveal lang={lang} />
         <EditorialR2 lang={lang} />
-        <Editorial lang={lang} skipIntro />
       </main>
     </>
   );

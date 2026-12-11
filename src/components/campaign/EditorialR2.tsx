@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Lang } from "@/lib/copy";
 
 // Editorial R2 · o trecho que define a régua: manifesto, the invisible cost, engineering, four dimensions.
@@ -104,7 +104,15 @@ export function EditorialR2({ lang }: { lang: Lang }) {
         if (r.bottom < -vh || r.top > vh * 2) continue;
         const p = reduced ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
         s.style.setProperty("--p", p.toFixed(4));
-        for (const { i, a, b } of items) i.style.setProperty("--t", ease((p - a) / (b - a)).toFixed(4));
+        for (const { i, a, b } of items) {
+          const tt = ease((p - a) / (b - a));
+          i.style.setProperty("--t", tt.toFixed(4));
+          if (i.dataset.num) {
+            const [to, dec] = i.dataset.num.split(",").map(Number);
+            const txt = (to * tt).toLocaleString(i.dataset.loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+            if (i.textContent !== txt) i.textContent = txt;
+          }
+        }
       }
       for (const v of views) {
         const r = v.getBoundingClientRect();
@@ -127,6 +135,32 @@ export function EditorialR2({ lang }: { lang: Lang }) {
   }, [lang]);
 
   const mono = "font-bold leading-[0.8] tracking-[-0.065em]";
+  const en = lang === "en", loc = en ? "en-US" : "pt-BR";
+  // calculadora: quanto vale cada ponto percentual de combustível (sem atribuir resultado a ninguém)
+  const [hours, setHours] = useState(400), [burn, setBurn] = useState(120), [price, setPrice] = useState(6.5);
+  const onePct = hours * burn * price * 0.01;
+  // índice de casos: prévia que segue o cursor
+  const [hov, setHov] = useState(-1);
+  const prev = useRef<HTMLDivElement | null>(null);
+  const beats = [
+    { n: "25,0", post: en ? " to 30%" : " a 30%", pre: "", k: en ? "What slime can cost" : "O que o limo pode custar", d: en ? "A layer of slime as thin as 0.5 mm over half a hull can raise greenhouse gas emissions in this range, depending on the ship, its speed and other conditions." : "Uma camada de limo de apenas 0,5 mm em metade do casco pode elevar as emissões de gases de efeito estufa nessa faixa, conforme o navio, a velocidade e outras condições.", s: en ? "International Maritime Organization, 2022. Hull data." : "Organização Marítima Internacional, 2022. Dado de casco.", bg: OFF, fg: INK },
+    { n: "20,0", post: "%", pre: "", k: en ? "What shipping has to cut by 2030" : "O que a navegação precisa cortar até 2030", d: en ? "International shipping aims to reduce annual greenhouse gas emissions by at least 20% by 2030, compared with 2008. A sector target, not a product result." : "A navegação internacional busca reduzir ao menos 20% das emissões anuais de gases de efeito estufa até 2030, em relação a 2008. Meta do setor, não resultado de produto.", s: "IMO 2023 GHG Strategy, MEPC.377(80).", bg: GREY, fg: INK },
+    { n: "1.8,1", post: " p.p.", pre: "", k: en ? "What one coated propeller retained" : "O que uma hélice revestida reteve", d: en ? "On M/V Fairmaster, the port propeller was coated and the starboard one left as reference. Average performance-retention benefit of 1.8 percentage points in relative main-engine fuel consumption." : "No M/V Fairmaster, a hélice de bombordo foi revestida e a de boreste ficou como referência. Benefício médio de retenção de desempenho de 1,8 ponto percentual no consumo relativo do motor principal.", s: en ? "Propspeed release citing an LR Advisory assessment. One vessel, about six months." : "Release da Propspeed citando avaliação da LR Advisory. Um navio, cerca de seis meses.", bg: INK, fg: OFF },
+  ];
+  const prods = [
+    { n: "Propspeed®", d: en ? "Foul-release coating for underwater metals. Propellers, shafts, rudders, drives." : "Revestimento foul-release para metais subaquáticos. Hélices, eixos, lemes, rabetas.", bg: OFF, fg: INK },
+    { n: "Foulfree™", d: en ? "Foul-release coating for transducers. Certified by AIRMAR." : "Revestimento foul-release para transdutores. Certificado pela AIRMAR.", bg: "#9ba1a4", fg: INK },
+    { n: "Lightspeed™", d: en ? "Foul-release coating for underwater lights. Endorsed by Lumishore." : "Revestimento foul-release para luzes subaquáticas. Endossado pela Lumishore.", bg: INK, fg: OFF },
+  ];
+  const cases = [
+    ["M/V Fairmaster", en ? "Heavy load carrier" : "Navio de carga pesada", "1.8 p.p.", en ? "Performance retention, LR Advisory assessment cited by Propspeed" : "Retenção de desempenho, avaliação da LR Advisory citada pela Propspeed"],
+    ["Windroos", en ? "Fishing vessel" : "Pesqueiro", "4.7%", en ? "Fuel reduction at cruising speed against a clean propeller, third-party test" : "Redução de combustível em cruzeiro contra hélice limpa, teste de terceiros"],
+    ["AF MIA", "Adria Ferries", "2 to 3%", en ? "Attributed by the fleet manager, customer-supplied analysis" : "Atribuído pelo gerente de frota, análise fornecida pelo cliente"],
+    ["King David", "VREMAR", "13.5%", en ? "Before and after, onboard monitoring" : "Antes e depois, monitoramento de bordo"],
+    ["Hélios", "Icard Maritime", "15%", en ? "Customer-supplied data, not validated by Propspeed" : "Dado fornecido pelo cliente, não validado pela Propspeed"],
+    ["Princess Y85", en ? "Motor yacht, Brazil" : "Iate a motor, Brasil", en ? "27 months" : "27 meses", en ? "In the water, case published by Propspeed Brasil" : "Na água, caso publicado pela Propspeed Brasil"],
+  ];
+  const places = ["Auckland", "Florida", "Milan", "Florianópolis", "Uruguay", "Argentina", "Chile", "Colombia", "Venezuela", "Panama"];
   return (
     <div ref={root}>
       {/* credenciais verificadas: uma linha */}
@@ -271,6 +305,121 @@ export function EditorialR2({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      {/* 05 · impact: três números gigantes, um por batida; o fundo troca com a narrativa */}
+      <section data-scene style={{ height: "420svh" }} className="relative">
+        <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: OFF }}>
+          {beats.map((b, i) => {
+            const a = i / 3, z = (i + 1) / 3;
+            return (
+              <div key={b.k} data-a={`${i === 0 ? -1 : a - 0.06},${i === 0 ? 0 : a + 0.06}`} className="absolute inset-0 flex flex-col justify-between px-[4vw] py-[9vh]"
+                style={css({ background: b.bg, color: b.fg, clipPath: i === 0 ? "none" : inset("top") })}>
+                <p className="max-w-[16ch] text-[clamp(20px,2.4vw,44px)] font-bold leading-[0.98] tracking-[-0.03em]">{b.k}</p>
+                <p className={`${mono} whitespace-nowrap text-[clamp(72px,21vw,440px)]`}>
+                  <span data-a={`${a + 0.02},${z - 0.1}`} data-num={b.n} data-loc={loc}>0</span>
+                  <span className="font-normal">{b.post}</span>
+                </p>
+                <div className="grid gap-3 md:grid-cols-[1fr_38vw]">
+                  <span />
+                  <div data-a={`${a + 0.1},${z - 0.06}`} style={{ opacity: "var(--t, 0)" }}>
+                    <p className="text-[clamp(15px,1.35vw,22px)] leading-[1.22]">{b.d}</p>
+                    <p className="mt-3 text-[11px] opacity-55">{b.s}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* calculadora discreta: uma frase com três controles, sem prometer resultado */}
+      <section style={{ background: INK, color: OFF }} className="px-[4vw] pb-[16vh] pt-[6vh]" data-v="0.8">
+        <p className="max-w-[26ch] text-[clamp(24px,3.4vw,64px)] font-bold leading-[1.02] tracking-[-0.035em] md:ml-[30vw]" style={{ opacity: "calc(0.3 + var(--t, 0) * 0.7)" }}>
+          {en ? "On your boat, every percentage point of fuel is worth " : "No seu barco, cada ponto percentual de combustível vale "}
+          <span className="text-[#fddd2a]">{Math.round(onePct).toLocaleString(loc)}</span>
+          {en ? " a year." : " por ano."}
+        </p>
+        <div className="mt-10 grid gap-x-[4vw] gap-y-6 md:ml-[30vw] md:max-w-[52vw] md:grid-cols-3">
+          {([[en ? "Hours a year" : "Horas por ano", hours, setHours, 50, 3000, 50], [en ? "Litres per hour" : "Litros por hora", burn, setBurn, 10, 600, 10], [en ? "Price per litre" : "Preço por litro", price, setPrice, 1, 12, 0.1]] as const).map(([lb, v, set, mn, mx, st]) => (
+            <label key={lb} className="block text-[12px] opacity-80">
+              <span className="flex justify-between"><span>{lb}</span><span className="tabular-nums">{v.toLocaleString(loc)}</span></span>
+              <input type="range" min={mn} max={mx} step={st} value={v} onChange={(e) => set(Number(e.target.value))} className="ps-range ps-range-light mt-3 w-full" />
+            </label>
+          ))}
+        </div>
+        <p className="mt-6 max-w-[52ch] text-[11px] leading-snug opacity-50 md:ml-[30vw]">{en ? "Simple arithmetic in the currency you enter: hours × litres per hour × price × 1%. It is not an estimate of savings and not a product result." : "Conta simples na moeda que você informar: horas × litros por hora × preço × 1%. Não é estimativa de economia nem resultado de produto."}</p>
+      </section>
+
+      {/* 06 · product ecosystem: três painéis que abrem em cortina, cada um com tom próprio */}
+      <section data-scene style={{ height: "360svh" }} className="relative">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          {prods.map((pr, i) => (
+            <div key={pr.n} data-a={`${i === 0 ? -1 : i / 3 - 0.02},${i === 0 ? 0 : i / 3 + 0.14}`} className="absolute inset-0 overflow-hidden" style={css({ background: pr.bg, color: pr.fg, clipPath: i === 0 ? "none" : inset("left") })}>
+              <p className="absolute left-[4vw] top-[9vh] text-[13px] opacity-60">{en ? "Beyond the propeller." : "Além da hélice."} 0{i + 1} / 03</p>
+              <h3 className={`${mono} absolute left-[3vw] top-[22vh] text-[clamp(56px,15vw,320px)]`}>{pr.n}</h3>
+              <p className="absolute bottom-[9vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.6vw,26px)] leading-[1.18]">{pr.d}</p>
+              <div className="absolute bottom-[-4vh] right-[8vw] flex h-[62vh] w-[44vw] items-center justify-center border border-dashed md:w-[24vw]" style={{ borderColor: "currentColor", transform: `rotate(${[-3, 2, -1.5][i]}deg) translate3d(0, calc((1 - var(--t, 0)) * 30vh), 0)` }}>
+                <span className="px-6 text-center text-[11px] uppercase tracking-[0.08em] opacity-70">Placeholder · {en ? "official packshot" : "packshot oficial"}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 07 · proven performance: índice editorial; a prévia segue o cursor */}
+      <section style={{ background: OFF, color: INK }} className="relative px-[4vw] pb-[16vh] pt-[14vh]"
+        onMouseMove={(e) => { if (prev.current) prev.current.style.transform = `translate3d(${e.clientX + 28}px, ${e.clientY - 120}px, 0)`; }}>
+        <h2 className="max-w-[12ch] text-[clamp(40px,7.5vw,160px)] font-bold leading-[0.86] tracking-[-0.055em]" data-v="0.7"><Rise>{en ? "Proven in real water." : "Provado em água de verdade."}</Rise></h2>
+        <div className="mt-[9vh]" onMouseLeave={() => setHov(-1)}>
+          {cases.map(([n, k, r, q], i) => (
+            <div key={n} onMouseEnter={() => setHov(i)} className="grid cursor-default grid-cols-[1fr_auto] items-baseline gap-x-6 border-t border-[#0b0c0e]/20 py-[2.2vh] transition-[padding,opacity] duration-500 md:grid-cols-[1fr_22vw_20vw]"
+              style={{ opacity: hov === -1 || hov === i ? 1 : 0.28, paddingLeft: hov === i ? "2vw" : 0 }}>
+              <span className="text-[clamp(26px,4.2vw,84px)] font-bold leading-none tracking-[-0.045em]">{n}</span>
+              <span className="hidden text-[clamp(13px,1.1vw,17px)] opacity-70 md:block">{k}</span>
+              <span className="text-right text-[clamp(22px,3vw,60px)] font-normal leading-none tracking-[-0.04em]">{r}</span>
+              <span className="col-span-2 mt-2 max-w-[60ch] text-[11px] opacity-55 md:col-span-3">{q}</span>
+            </div>
+          ))}
+          <p className="border-t border-[#0b0c0e]/20 pt-4 text-[11px] opacity-55">{en ? "As published by Propspeed and Propspeed Brasil. Figures come from the company or its customers, not from independent studies." : "Como publicado pela Propspeed e pela Propspeed Brasil. Os números vêm da empresa ou de seus clientes, não de estudos independentes."}</p>
+        </div>
+        <div ref={prev} className="pointer-events-none fixed left-0 top-0 z-40 hidden h-[240px] w-[190px] overflow-hidden transition-[opacity,clip-path] duration-500 md:block"
+          style={{ opacity: hov >= 0 ? 1 : 0, clipPath: hov >= 0 ? "inset(0)" : "inset(50% 0 50% 0)", background: INK, color: OFF }}>
+          <img src={`${V}/below-w.webp`} alt="" className="absolute inset-0 h-full w-full object-cover opacity-70" style={{ objectPosition: `${(hov * 23) % 100}% 50%` }} />
+          <span className="absolute left-3 top-3 text-[22px] font-bold tracking-[-0.03em]">{hov >= 0 ? cases[hov][2] : ""}</span>
+          <span className="absolute inset-x-3 bottom-3 text-[9px] uppercase tracking-[0.08em]">Placeholder · {en ? "official case photo" : "foto oficial do caso"}</span>
+        </div>
+      </section>
+
+      {/* 08 · presença: os lugares passam em duas faixas guiadas pelo scroll, sem mapa */}
+      <section data-v="1.4" style={{ background: GREY, color: INK }} className="overflow-hidden py-[12vh]">
+        <p className="px-[4vw] text-[clamp(16px,1.6vw,26px)]">{en ? "Three offices. Distribution in over 60 countries. In South America, Propspeed Brasil, from Florianópolis." : "Três escritórios. Distribuição em mais de 60 países. Na América do Sul, a Propspeed Brasil, de Florianópolis."}</p>
+        <p className={`${mono} mt-[6vh] whitespace-nowrap text-[clamp(60px,13vw,280px)]`} style={{ transform: "translate3d(calc(8vw - var(--p, 0) * 90vw), 0, 0)" }}>{places.slice(0, 5).join(" · ")}</p>
+        <p className={`${mono} mt-[2vh] whitespace-nowrap text-[clamp(60px,13vw,280px)] font-normal`} style={{ transform: "translate3d(calc(-110vw + var(--p, 0) * 90vw), 0, 0)" }}>{places.slice(5).join(" · ")} · {places.slice(5).join(" · ")}</p>
+        <p className="mt-[5vh] px-[4vw] text-[11px] opacity-55">{en ? "Sources: propspeed.com and propspeed.com.br." : "Fontes: propspeed.com e propspeed.com.br."}</p>
+      </section>
+
+      {/* 09 · filme final e rodapé */}
+      <section data-scene style={{ background: BLACK, color: OFF, height: "220svh" }} className="relative">
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <div data-a="0,0.6" className="absolute inset-0" style={css({ clipPath: "inset(calc((1 - var(--t, 0)) * 30%) calc((1 - var(--t, 0)) * 34%))" })}>
+            <Loop src={`${V}/frea-w.mp4`} poster={`${V}/frea-w.webp`} className="h-full w-full object-cover" style={{ transform: "scale(calc(1.2 - var(--p, 0) * 0.2))" }} />
+            <div className="absolute inset-0 bg-black/25" />
+          </div>
+          <p className={`${mono} absolute inset-x-[3vw] bottom-[8vh] text-[clamp(52px,14.5vw,300px)]`}>
+            <Rise a="0.3,0.6">Performance</Rise>
+            <Rise a="0.42,0.74" className="pl-[14vw] font-normal">runs deep.</Rise>
+          </p>
+        </div>
+      </section>
+      <footer style={{ background: BLACK, color: OFF }} className="px-[4vw] pb-[6vh] pt-[10vh]">
+        <div className="grid items-end gap-8 border-t border-white/20 pt-8 md:grid-cols-[1fr_auto]">
+          <p className="max-w-[44ch] text-[13px] leading-snug opacity-60">{en ? "Independent campaign concept by AERA. Not an official Propspeed communication." : "Conceito de campanha independente da AERA. Não é comunicação oficial da Propspeed."}</p>
+          <div className="flex items-center gap-8">
+            <img src="/brand/propspeed-logo-white.png" alt="Propspeed" className="h-10 w-auto" />
+            <a href="#top" className="border-b border-white/60 pb-1 text-[12px]">{en ? "Back to the surface" : "Voltar à superfície"} ↑</a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

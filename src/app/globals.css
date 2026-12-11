@@ -111,3 +111,6 @@ button {
   .ps-rail-line { transform: none; }
   .ps-marquee { animation: none; }
 }
+.ps-range-light { background: color-mix(in srgb, #efeee9 30%, transparent); accent-color: #efeee9; }
+.ps-range-light::-webkit-slider-thumb { background: #efeee9; border-color: #0b0c0e; box-shadow: 0 0 0 1px #efeee9; }
+.ps-range-light::-moz-range-thumb { background: #efeee9; border-color: #0b0c0e; }
