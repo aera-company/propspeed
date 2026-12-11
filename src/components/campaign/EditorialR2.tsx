@@ -355,11 +355,13 @@ export function EditorialR2({ lang }: { lang: Lang }) {
           {prods.map((pr, i) => (
             <div key={pr.n} data-a={`${i === 0 ? -1 : i / 3 - 0.02},${i === 0 ? 0 : i / 3 + 0.14}`} className="absolute inset-0 overflow-hidden" style={css({ background: pr.bg, color: pr.fg, clipPath: i === 0 ? "none" : inset("left") })}>
               <p className="absolute left-[4vw] top-[9vh] text-[13px] opacity-60">{en ? "Beyond the propeller." : "Além da hélice."} 0{i + 1} / 03</p>
-              <h3 className={`${mono} absolute left-[3vw] top-[22vh] text-[clamp(56px,15vw,320px)]`}>{pr.n}</h3>
-              <p className="absolute bottom-[9vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.6vw,26px)] leading-[1.18]">{pr.d}</p>
-              <div className="absolute bottom-[-4vh] right-[8vw] flex h-[62vh] w-[44vw] items-center justify-center border border-dashed md:w-[24vw]" style={{ borderColor: "currentColor", transform: `rotate(${[-3, 2, -1.5][i]}deg) translate3d(0, calc((1 - var(--t, 0)) * 30vh), 0)` }}>
-                <span className="px-6 text-center text-[11px] uppercase tracking-[0.08em] opacity-70">Placeholder · {en ? "official packshot" : "packshot oficial"}</span>
-              </div>
+              <h3 className={`${mono} absolute left-[3vw] top-[18vh] text-[clamp(56px,15vw,320px)]`}>{pr.n}</h3>
+              <p className="absolute left-[4vw] top-[calc(22vh+15vw)] max-w-[24ch] text-[clamp(15px,1.5vw,24px)] leading-[1.18] md:top-auto md:bottom-[10vh]">{pr.d}</p>
+              {/* imagem oficial (propspeed.com.br): o mesmo objeto sem e com o revestimento, lado a lado */}
+              <figure className="absolute bottom-[16vh] right-[4vw] w-[78vw] md:bottom-[5vh] md:w-[31vw]" style={{ transform: "translate3d(0, calc((1 - var(--t, 0)) * 22vh), 0) scale(calc(0.92 + var(--t, 0) * 0.08))" }}>
+                <img src={`/media/v03/products/${["propspeed", "foulfree", "lightspeed"][i]}.webp`} alt={en ? `${pr.n}: the same part without and with the coating` : `${pr.n}: a mesma peça sem e com o revestimento`} className="aspect-[680/566] w-full object-cover shadow-[0_40px_90px_rgba(11,12,14,0.3)]" />
+                <figcaption className="mt-3 flex justify-between text-[11px] opacity-60"><span>{en ? "Without · With" : "Sem · Com"}</span><span>{en ? "Image: propspeed.com.br" : "Imagem: propspeed.com.br"}</span></figcaption>
+              </figure>
             </div>
           ))}
         </div>
