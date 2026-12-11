@@ -1,5 +1,5 @@
-import { CampaignPage } from "@/components/campaign/CampaignPage";
+import { HomeV03 } from "@/components/campaign/HomeV03";
 
 export default function Home() {
-  return <CampaignPage />;
+  return <HomeV03 />;
 }
