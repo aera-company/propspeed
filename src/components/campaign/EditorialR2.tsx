@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Lang } from "@/lib/copy";
+import { Economics } from "./Economics";
 
 // Editorial R2 · o trecho que define a régua: manifesto, the invisible cost, engineering, four dimensions.
 // Menos interface, mais campanha: sem cards, sem réguas repetidas, paleta solta (off-white, cinza
@@ -23,13 +24,14 @@ const T = {
     cFact: "A layer of slime as thin as 0.5 mm over half a hull can raise greenhouse gas emissions by 25 to 30%, depending on the ship, its speed and other conditions.",
     cSrc: "International Maritime Organization, 2022. Hull data, not a Propspeed result.",
     eTitle: "Precision beneath the surface.",
+    eTech: ["Surface sanded to profile, cleaned and conditioned.", "Etching primer: two coats, yellow, matte, 8 µm dry film.", "Clear coat: one coat of silicone polymer, glossy, 75 µm dry film.", "Mechanism: low critical surface tension. No copper or tin compounds.", "Soft coating: care is required to prevent mechanical damage."],
+    eMore: "Technical details",
     eSteps: [
-      ["Surface", "Bare metal, sanded to profile, cleaned and conditioned."],
-      ["Etching primer", "Two coats. Yellow, matte, 8 µm. Where the colour comes from."],
-      ["Clear coat", "One coat of silicone polymer. Clear, glossy, 75 µm."],
-      ["In the water", "Prevents the attachment of marine growth by low critical surface tension. Biocide free."],
+      ["What it is", "A clear, glossy silicone coating over a yellow primer, applied to the metal that works under water."],
+      ["How it works", "The surface is so slick that marine growth struggles to hold on. Foul-release, not antifoul. Biocide free."],
+      ["Why it matters", "A cleaner propeller keeps doing its job: turning engine power into movement."],
     ],
-    eSrc: "Propspeed technical data sheets, 2024.",
+    eSrc: "Propspeed technical data sheets, 2024, and product page.",
     fIntro: ["Four dimensions", "of performance."],
     f: [
       ["Science", "The power beneath.", "Foul-release engineering for everything below the waterline."],
@@ -47,13 +49,14 @@ const T = {
     cFact: "Uma camada de limo de apenas 0,5 mm em metade do casco pode elevar as emissões de gases de efeito estufa em 25 a 30%, conforme o navio, a velocidade e outras condições.",
     cSrc: "Organização Marítima Internacional, 2022. Dado de casco, não é resultado da Propspeed.",
     eTitle: "Precisão abaixo da superfície.",
+    eTech: ["Superfície lixada a perfil, limpa e condicionada.", "Etching primer: duas demãos, amarelo, fosco, 8 µm de película seca.", "Clear coat: uma demão de polímero de silicone, brilhante, 75 µm de película seca.", "Mecanismo: baixa tensão superficial crítica. Sem compostos de cobre ou estanho.", "Revestimento macio: exige cuidado para evitar dano mecânico."],
+    eMore: "Detalhes técnicos",
     eSteps: [
-      ["Superfície", "Metal nu, lixado a perfil, limpo e condicionado."],
-      ["Etching primer", "Duas demãos. Amarelo, fosco, 8 µm. É de onde vem a cor."],
-      ["Clear coat", "Uma demão de polímero de silicone. Transparente, brilhante, 75 µm."],
-      ["Na água", "Impede a fixação de incrustação marinha por baixa tensão superficial crítica. Sem biocida."],
+      ["O que é", "Um revestimento de silicone transparente e brilhante sobre um primer amarelo, aplicado no metal que trabalha embaixo d'água."],
+      ["Como funciona", "A superfície é tão lisa que a incrustação marinha tem dificuldade de se fixar. Foul-release, não antifouling. Sem biocida."],
+      ["Por que importa", "Uma hélice mais limpa continua fazendo o seu trabalho: transformar potência do motor em movimento."],
     ],
-    eSrc: "Fichas técnicas Propspeed, 2024.",
+    eSrc: "Fichas técnicas Propspeed, 2024, e página do produto.",
     fIntro: ["Quatro dimensões", "de performance."],
     f: [
       ["Science", "O poder que vem de baixo.", "Engenharia foul-release para tudo abaixo da linha d'água."],
@@ -136,9 +139,6 @@ export function EditorialR2({ lang }: { lang: Lang }) {
 
   const mono = "font-bold leading-[0.8] tracking-[-0.065em]";
   const en = lang === "en", loc = en ? "en-US" : "pt-BR";
-  // calculadora: quanto vale cada ponto percentual de combustível (sem atribuir resultado a ninguém)
-  const [hours, setHours] = useState(400), [burn, setBurn] = useState(120), [price, setPrice] = useState(6.5);
-  const onePct = hours * burn * price * 0.01;
   // índice de casos: prévia que segue o cursor
   const [hov, setHov] = useState(-1);
   const prev = useRef<HTMLDivElement | null>(null);
@@ -191,24 +191,33 @@ export function EditorialR2({ lang }: { lang: Lang }) {
       </section>
 
       {/* 02 · the invisible cost: macro em tela cheia e camadas que entram em escalas diferentes */}
-      <section data-scene style={{ background: INK, color: OFF, height: "340svh" }} className="relative">
+      <section data-scene style={{ background: INK, color: OFF, height: "430svh" }} className="relative">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" className="absolute inset-0 h-full w-full object-cover" style={{ transform: "scale(calc(1.25 - var(--p, 0) * 0.25))", filter: "brightness(calc(0.95 - var(--p, 0) * 0.5))" }} />
           <h2 className={`${mono} absolute inset-x-[3vw] top-[12vh] text-[clamp(52px,13vw,270px)]`} data-a="0.0,0.12" style={{ transform: "translate3d(0, calc(var(--p, 0) * -40vh), 0)", opacity: "calc(1 - var(--p, 0) * 3)" }}>
             <span className="block">{t.cTitle[0]}</span>
             <span className="block pl-[18vw] font-normal">{t.cTitle[1]}</span>
           </h2>
-          <img src={`${M}/f-wide.webp`} alt="" data-a="0.16,0.4" className="absolute right-[-3vw] top-[9vh] w-[78vw] md:w-[58vw]" style={css({ clipPath: inset("center") })} />
-          <img src={`${M}/f-blade.webp`} alt="" data-a="0.36,0.58" className="absolute bottom-[14vh] left-[6vw] w-[36vw] md:left-[12vw] md:w-[21vw]" style={css({ clipPath: inset("top"), transform: "translate3d(0, calc((0.6 - var(--p, 0)) * 120px), 0)" })} />
-          <img src={`${M}/f-algae.webp`} alt="" data-a="0.52,0.72" className="absolute right-[8vw] top-[46%] w-[24vw] md:right-[20vw] md:w-[12vw]" style={css({ clipPath: inset("left"), transform: "translate3d(0, calc((0.6 - var(--p, 0)) * -160px), 0)" })} />
+          <img src={`${M}/f-wide.webp`} alt="" data-a="0.13,0.32" className="absolute right-[-3vw] top-[9vh] w-[78vw] md:w-[58vw]" style={css({ clipPath: inset("center") })} />
+          <img src={`${M}/f-blade.webp`} alt="" data-a="0.29,0.46" className="absolute bottom-[14vh] left-[6vw] w-[36vw] md:left-[12vw] md:w-[21vw]" style={css({ clipPath: inset("top"), transform: "translate3d(0, calc((0.6 - var(--p, 0)) * 120px), 0)" })} />
+          <img src={`${M}/f-algae.webp`} alt="" data-a="0.42,0.58" className="absolute right-[8vw] top-[46%] w-[24vw] md:right-[20vw] md:w-[12vw]" style={css({ clipPath: inset("left"), transform: "translate3d(0, calc((0.6 - var(--p, 0)) * -160px), 0)" })} />
           <p className={`${mono} absolute bottom-[4vh] left-[3vw] flex flex-wrap gap-x-[2.5vw] text-[clamp(34px,8.4vw,170px)]`}>
-            <Rise a="0.2,0.36">{t.cWords[0]}</Rise>
-            <Rise a="0.4,0.56" className="font-normal">{t.cWords[1]}</Rise>
-            <Rise a="0.6,0.76">{t.cWords[2]}</Rise>
+            <Rise a="0.16,0.29">{t.cWords[0]}</Rise>
+            <Rise a="0.32,0.45" className="font-normal">{t.cWords[1]}</Rise>
+            <Rise a="0.48,0.61">{t.cWords[2]}</Rise>
           </p>
-          <div data-a="0.78,0.94" className="absolute left-[4vw] top-[10vh] max-w-[30ch]" style={{ opacity: "var(--t, 0)" }}>
+          <div data-a="0.6,0.72" className="absolute left-[4vw] top-[10vh] max-w-[30ch]" style={{ opacity: "var(--t, 0)" }}>
             <p className="text-[clamp(15px,1.35vw,22px)] leading-[1.2]">{t.cFact}</p>
             <p className="mt-3 text-[11px] opacity-55">{t.cSrc}</p>
+          </div>
+          {/* a superfície sobe e cobre o macro: o problema de baixo vira operação em cima */}
+          <div data-a="0.74,0.96" className="absolute inset-0" style={css({ clipPath: inset("top") })}>
+            <Loop src={`${V}/frea-w.mp4`} poster={`${V}/frea-w.webp`} className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />
+            <div className="absolute inset-0 bg-black/30" />
+            <p className="absolute inset-x-[4vw] bottom-[9vh] text-[clamp(34px,6.4vw,136px)] font-bold leading-[0.9] tracking-[-0.05em]">
+              {en ? "Unseen below." : "Invisível embaixo."}<br /><span className="font-normal">{en ? "Paid for above." : "Pago em cima."}</span>
+            </p>
+            <p className="absolute right-[4vw] top-[10vh] max-w-[24ch] text-right text-[clamp(15px,1.35vw,22px)] leading-[1.2]">{en ? "More drag means more throttle for the same speed. More fuel. More emissions. Less range." : "Mais arrasto pede mais aceleração para a mesma velocidade. Mais combustível. Mais emissões. Menos alcance."}</p>
           </div>
         </div>
       </section>
@@ -220,13 +229,19 @@ export function EditorialR2({ lang }: { lang: Lang }) {
             <h2 className="max-w-[9ch] text-[clamp(34px,5.2vw,104px)] font-bold leading-[0.9] tracking-[-0.045em]">{t.eTitle}</h2>
             <ol className="mt-6">
               {t.eSteps.map(([k, v], i) => (
-                <li key={k} data-a={`${0.04 + i * 0.22},${0.2 + i * 0.22}`} className="grid grid-cols-[3ch_1fr] gap-4 border-t border-[#0b0c0e]/20 py-[1.6vh] md:grid-cols-[4ch_12vw_1fr]" style={{ opacity: "calc(0.22 + var(--t, 0) * 0.78)" }}>
+                <li key={k} data-a={`${0.04 + i * 0.3},${0.22 + i * 0.3}`} className="grid grid-cols-[3ch_1fr] gap-4 border-t border-[#0b0c0e]/20 py-[2.2vh] md:grid-cols-[4ch_12vw_1fr]" style={{ opacity: "calc(0.22 + var(--t, 0) * 0.78)" }}>
                   <span className="text-[13px] tabular-nums">0{i + 1}</span>
                   <span className="text-[clamp(15px,1.5vw,24px)] font-bold tracking-[-0.02em]">{k}</span>
                   <span className="col-start-2 max-w-[34ch] text-[clamp(13px,1.05vw,17px)] leading-snug md:col-start-3">{v}</span>
                 </li>
               ))}
-              <li className="border-t border-[#0b0c0e]/20 pt-3 text-[11px] opacity-55">{t.eSrc}</li>
+              <li className="border-t border-[#0b0c0e]/20 pt-3 text-[12px]">
+                <details>
+                  <summary className="cursor-pointer font-bold">{t.eMore}</summary>
+                  <ul className="mt-2 grid gap-1 opacity-75">{t.eTech.map((x) => <li key={x}>{x}</li>)}</ul>
+                  <p className="mt-2 text-[11px] opacity-60">{t.eSrc}</p>
+                </details>
+              </li>
             </ol>
           </div>
           <div className="relative hidden md:block">
@@ -332,23 +347,7 @@ export function EditorialR2({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* calculadora discreta: uma frase com três controles, sem prometer resultado */}
-      <section style={{ background: INK, color: OFF }} className="px-[4vw] pb-[16vh] pt-[6vh]" data-v="0.8">
-        <p className="max-w-[26ch] text-[clamp(24px,3.4vw,64px)] font-bold leading-[1.02] tracking-[-0.035em] md:ml-[30vw]" style={{ opacity: "calc(0.3 + var(--t, 0) * 0.7)" }}>
-          {en ? "On your boat, every percentage point of fuel is worth " : "No seu barco, cada ponto percentual de combustível vale "}
-          <span className="text-[#fddd2a]">{Math.round(onePct).toLocaleString(loc)}</span>
-          {en ? " a year." : " por ano."}
-        </p>
-        <div className="mt-10 grid gap-x-[4vw] gap-y-6 md:ml-[30vw] md:max-w-[52vw] md:grid-cols-3">
-          {([[en ? "Hours a year" : "Horas por ano", hours, setHours, 50, 3000, 50], [en ? "Litres per hour" : "Litros por hora", burn, setBurn, 10, 600, 10], [en ? "Price per litre" : "Preço por litro", price, setPrice, 1, 12, 0.1]] as const).map(([lb, v, set, mn, mx, st]) => (
-            <label key={lb} className="block text-[12px] opacity-80">
-              <span className="flex justify-between"><span>{lb}</span><span className="tabular-nums">{v.toLocaleString(loc)}</span></span>
-              <input type="range" min={mn} max={mx} step={st} value={v} onChange={(e) => set(Number(e.target.value))} className="ps-range ps-range-light mt-3 w-full" />
-            </label>
-          ))}
-        </div>
-        <p className="mt-6 max-w-[52ch] text-[11px] leading-snug opacity-50 md:ml-[30vw]">{en ? "Simple arithmetic in the currency you enter: hours × litres per hour × price × 1%. It is not an estimate of savings and not a product result." : "Conta simples na moeda que você informar: horas × litros por hora × preço × 1%. Não é estimativa de economia nem resultado de produto."}</p>
-      </section>
+      <Economics lang={lang} />
 
       {/* 06 · product ecosystem: três painéis que abrem em cortina, cada um com tom próprio */}
       <section data-scene style={{ height: "360svh" }} className="relative">
@@ -412,6 +411,15 @@ export function EditorialR2({ lang }: { lang: Lang }) {
         </div>
       </section>
       <footer style={{ background: BLACK, color: OFF }} className="px-[4vw] pb-[6vh] pt-[10vh]">
+        <nav aria-label={en ? "Next steps" : "Próximos passos"} className="mb-[9vh]">
+          {([[en ? "See the products" : "Conheça os produtos", "https://www.propspeed.com.br/produtos"], [en ? "Find an applicator" : "Encontre um aplicador", "https://www.propspeed.com.br/onde-encontrar"], [en ? "Talk to Propspeed Brasil" : "Fale com a Propspeed Brasil", "https://www.propspeed.com.br/contato"]] as const).map(([lb, href]) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="group flex items-baseline justify-between border-t border-white/20 py-[2.4vh] transition-[padding] duration-500 hover:pl-[2vw]">
+              <span className="text-[clamp(28px,5.2vw,108px)] font-bold leading-none tracking-[-0.05em] transition-colors group-hover:text-[#fddd2a]">{lb}</span>
+              <span className="text-[clamp(18px,2vw,36px)] transition-transform duration-500 group-hover:translate-x-2 group-hover:-translate-y-2" aria-hidden>↗</span>
+            </a>
+          ))}
+          <p className="border-t border-white/20 pt-3 text-[11px] opacity-50">{en ? "Links go to the official Propspeed Brasil site." : "Os links levam ao site oficial da Propspeed Brasil."}</p>
+        </nav>
         <div className="grid items-end gap-8 border-t border-white/20 pt-8 md:grid-cols-[1fr_auto]">
           <p className="max-w-[44ch] text-[13px] leading-snug opacity-60">{en ? "Independent campaign concept by AERA. Not an official Propspeed communication." : "Conceito de campanha independente da AERA. Não é comunicação oficial da Propspeed."}</p>
           <div className="flex items-center gap-8">
