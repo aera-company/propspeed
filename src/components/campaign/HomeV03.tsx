@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { HeroReveal } from "@/components/campaign/HeroReveal";
 import { Editorial } from "@/components/campaign/Editorial";
+import { EditorialR2 } from "@/components/campaign/EditorialR2";
 import type { Lang } from "@/lib/copy";
 
 // Home V03: hero "Reveal the difference" + seções editoriais.
@@ -24,9 +25,8 @@ export function HomeV03() {
       </header>
       <main id="top" lang={lang === "en" ? "en" : "pt-BR"}>
         <HeroReveal lang={lang} />
-        {/* faixa para o corte diagonal da primeira seção não cobrir os controles da hero */}
-        <div className="h-[5vw] bg-background" aria-hidden />
-        <Editorial lang={lang} />
+        <EditorialR2 lang={lang} />
+        <Editorial lang={lang} skipIntro />
       </main>
     </>
   );

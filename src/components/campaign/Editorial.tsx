@@ -109,7 +109,8 @@ function Slab({ children, dark, dir = "up", className = "" }: { children: ReactN
 
 const big = "font-medium leading-[0.98] tracking-[-0.035em]";
 
-export function Editorial({ lang }: { lang: Lang }) {
+// skipIntro: o trecho inicial (manifesto, incrustação, territórios) foi refeito em EditorialR2.
+export function Editorial({ lang, skipIntro }: { lang: Lang; skipIntro?: boolean }) {
   const t = T[lang];
   const root = useRef<HTMLDivElement | null>(null);
 
@@ -183,6 +184,7 @@ export function Editorial({ lang }: { lang: Lang }) {
 
   return (
     <div ref={root}>
+      {!skipIntro && (<>
       {/* 01 · manifesto */}
       <Slab dir="up" className="pb-[14vh]">
         <Rail n="01" name={t.s1} />
@@ -249,6 +251,8 @@ export function Editorial({ lang }: { lang: Lang }) {
           ))}
         </div>
       </Slab>
+
+      </>)}
 
       {/* 04 · números */}
       <Slab dir="down" className="pb-[12vh]">
