@@ -5,10 +5,14 @@ import type { Lang } from "@/lib/copy";
 
 // Performance economics: "How much is your fleet losing?"
 // Cenário hipotético escolhido pelo visitante. Nada aqui é resultado prometido pelo produto.
-// Emissões: fator do combustível destilado marítimo (MGO/MDO) da IMO, 3,206 t de CO2 por tonelada
-// de combustível (MEPC.364(79), diretrizes do EEDI), com densidade assumida de 0,85 kg/L:
-// 3,206 × 0,85 = 2,725 kg de CO2 por litro.
-const CO2_PER_L = 2.725;
+// Alinhado com a calculadora comercial da Propspeed Brasil (prévia v0.4): mesmos fatores Cf e densidades.
+const FUEL = {
+  mgo: { n: "MGO", cf: 3.206, dens: 0.86 },
+  vlsfo: { n: "VLSFO", cf: 3.114, dens: 0.94 },
+  hfo: { n: "HFO", cf: 3.114, dens: 0.98 },
+} as const;
+type Fuel = keyof typeof FUEL;
+const PRESETS = [1, 2, 3, 4.7];
 const CUR = { BRL: "R$", USD: "US$", EUR: "€" } as const;
 type Cur = keyof typeof CUR;
 
@@ -52,13 +56,15 @@ export function Economics({ lang }: { lang: Lang }) {
   const [fleet, setFleet] = useState(true);
   const [n, setN] = useState(12), [hours, setHours] = useState(1800), [burn, setBurn] = useState(220), [price, setPrice] = useState(6.5);
   const [cur, setCur] = useState<Cur>("BRL");
-  const [pct, setPct] = useState(3), [cost, setCost] = useState(0);
+  const [pct, setPct] = useState(4.7), [cost, setCost] = useState(0);
+  const [fuel, setFuel] = useState<Fuel>("mgo");
   const vessels = fleet ? n : 1;
   const litresYear = vessels * hours * burn;
   const savedL = litresYear * (pct / 100);
   const gross = savedL * price;
   const net = gross - cost * vessels;
-  const co2 = (savedL * CO2_PER_L) / 1000;
+  const co2 = ((savedL * FUEL[fuel].dens) / 1000) * FUEL[fuel].cf; // t de combustível × Cf
+  const payback = cost > 0 && gross > 0 ? ((cost * vessels) / gross) * 12 : 0;
   const shown = Math.min(vessels, 60);
   // hélice em traço: cada mudança nos controles dá um empurrão de giro
   const [spin, setSpin] = useState(0);
@@ -107,7 +113,21 @@ export function Economics({ lang }: { lang: Lang }) {
               <input type="range" min={0.5} max={15} step={0.05} value={price} onChange={(e) => setPrice(Number(e.target.value))} className="ps-range ps-range-light mt-3 w-full" />
             </label>
             <div className="border-t border-white/20 pt-6">
-              <Dial label={en ? "Hypothetical reduction in fuel burn" : "Redução hipotética do consumo"} value={pct} set={setPct} min={0.5} max={10} step={0.5} loc={loc} unit="%" />
+              <Dial label={en ? "Hypothetical reduction in fuel burn" : "Redução hipotética do consumo"} value={pct} set={setPct} min={0.5} max={10} step={0.1} loc={loc} unit="%" />
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-[12px]">
+                {PRESETS.map((v) => (
+                  <button key={v} type="button" aria-pressed={pct === v} onClick={() => setPct(v)} className={pct === v ? "border-b border-[#fddd2a] text-[#fddd2a]" : "opacity-55 hover:opacity-100"}>{v.toLocaleString(loc)}%</button>
+                ))}
+              </div>
+              {pct === 4.7 && <p className="mt-2 max-w-[40ch] text-[11px] leading-snug opacity-60">{en ? "4.7% is the fuel reduction at cruising speed measured in a third-party test on the fishing vessel Windroos, against a clean propeller. One vessel, not a promise." : "4,7% é a redução de combustível em cruzeiro medida em teste de terceiros no pesqueiro Windroos, contra hélice limpa. Um barco, não uma promessa."}</p>}
+            </div>
+            <div className="flex items-baseline justify-between gap-4">
+              <span className="text-[12px] opacity-65">{en ? "Fuel" : "Combustível"}</span>
+              <span className="flex gap-4 text-[12px]">
+                {(Object.keys(FUEL) as Fuel[]).map((f) => (
+                  <button key={f} type="button" aria-pressed={fuel === f} onClick={() => setFuel(f)} className={fuel === f ? "border-b border-[#fddd2a] text-[#fddd2a]" : "opacity-55 hover:opacity-100"}>{FUEL[f].n}</button>
+                ))}
+              </span>
             </div>
             <Dial label={en ? "Application and upkeep a year, per vessel (optional)" : "Aplicação e manutenção por ano, por embarcação (opcional)"} value={cost} set={setCost} min={0} max={100000} step={500} loc={loc} unit={CUR[cur]} />
           </div>
@@ -123,7 +143,7 @@ export function Economics({ lang }: { lang: Lang }) {
             </p>
             {cost > 0 && (
               <p className="mt-3 text-[13px] opacity-70">
-                {en ? "Net of application and upkeep. Gross: " : "Líquido de aplicação e manutenção. Bruto: "}{CUR[cur]} <Flow value={gross} loc={loc} />
+                {en ? "Net of application and upkeep. Gross: " : "Líquido de aplicação e manutenção. Bruto: "}{CUR[cur]} <Flow value={gross} loc={loc} />{payback > 0 ? <>{en ? " · Payback: " : " · Retorno: "}<Flow value={payback} loc={loc} dec={1} />{en ? " months" : " meses"}</> : null}
               </p>
             )}
           </div>
@@ -163,7 +183,7 @@ export function Economics({ lang }: { lang: Lang }) {
         <ul className="mt-3 grid gap-2 opacity-75">
           <li>{en ? "This is a hypothetical scenario you define. It is not a result promised or guaranteed by Propspeed, and real figures depend on the vessel, its use and its maintenance." : "Este é um cenário hipotético que você define. Não é resultado prometido nem garantido pela Propspeed, e os números reais dependem da embarcação, do uso e da manutenção."}</li>
           <li>{en ? "Fuel in play = vessels × hours a year × litres per hour × reduction. Gross value = litres × price. Net value = gross minus the yearly application and upkeep you enter." : "Combustível em jogo = embarcações × horas por ano × litros por hora × redução. Valor bruto = litros × preço. Valor líquido = bruto menos a aplicação e a manutenção anuais que você informar."}</li>
-          <li>{en ? "Emissions use the IMO carbon factor for marine distillate fuel, 3.206 t of CO2 per tonne of fuel (MEPC.364(79)), with an assumed density of 0.85 kg per litre: 2.725 kg of CO2 per litre. Petrol and other fuels differ." : "As emissões usam o fator de carbono da IMO para combustível destilado marítimo, 3,206 t de CO2 por tonelada de combustível (MEPC.364(79)), com densidade assumida de 0,85 kg por litro: 2,725 kg de CO2 por litro. Gasolina e outros combustíveis têm fatores diferentes."}</li>
+          <li>{en ? "Emissions = tonnes of fuel × the IMO carbon factor Cf (MEPC.364(79)): 3.206 for MGO and 3.114 for VLSFO and HFO. Litres become tonnes with assumed densities of 0.86, 0.94 and 0.98 t per m³. Same factors as the Propspeed Brasil commercial calculator." : "Emissões = toneladas de combustível × o fator de carbono Cf da IMO (MEPC.364(79)): 3,206 para MGO e 3,114 para VLSFO e HFO. Litros viram toneladas com densidades assumidas de 0,86, 0,94 e 0,98 t por m³. São os mesmos fatores da calculadora comercial da Propspeed Brasil."}</li>
           <li>{en ? "Monthly value is the yearly value divided by twelve. Currency is only a label; no conversion is made." : "O valor mensal é o anual dividido por doze. A moeda é só um rótulo; não há conversão."}</li>
         </ul>
       </details>

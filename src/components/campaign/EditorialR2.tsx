@@ -69,6 +69,8 @@ const T = {
 
 // linha d'água: silhueta de onda que corre na horizontal (o SVG tem o dobro da largura e repete)
 const WAVE = (() => { let d = "M0,0 L3200,0 L3200,20"; for (let x = 3200; x > 0; x -= 200) d += ` Q${x - 50},${(x / 200) % 2 ? 36 : 4} ${x - 100},20 T${x - 200},20`; return d + " Z"; })();
+// engineering: duas cenas reais de aplicação (vídeo oficial da Propspeed Brasil) e duas fotos da campanha
+const ENG = ["/media/v03/apply/sand.webp", "/media/v03/apply/clearcoat.mp4", "/media/v03/ed/macro.webp", "/media/v03/r2/c-blade.webp"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const css = (s: Record<string, string | number>) => s as CSSProperties;
 // palavra que sobe de dentro de uma máscara
@@ -258,16 +260,18 @@ export function EditorialR2({ lang }: { lang: Lang }) {
             </ol>
           </div>
           <div className="relative hidden md:block">
-            {["/media/v03/ed/sci.webp", `${M}/c-hub.webp`, "/media/v03/ed/macro.webp", `${M}/c-blade.webp`].map((src, i) => (
+            {ENG.map((src, i) => (
               <div key={src} data-a={`${i === 0 ? -1 : 0.04 + i * 0.22},${i === 0 ? 0 : 0.24 + i * 0.22}`} className="absolute inset-y-[9vh] overflow-hidden shadow-[0_40px_90px_rgba(11,12,14,0.28)]"
                 style={{ left: `${i * 5}%`, right: `${(3 - i) * 5}%`, top: `${9 + i * 2.5}vh`, bottom: `${9 + (3 - i) * 2.5}vh`, transform: "translate3d(0, calc((1 - var(--t, 0)) * 112vh), 0)" }}>
-                <img src={src} alt="" className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />
+                {src.endsWith(".mp4")
+                  ? <Loop src={src} poster="/media/v03/apply/coat.webp" className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />
+                  : <img src={src} alt="" className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />}
               </div>
             ))}
           </div>
           <div className="relative -mx-[4vw] overflow-hidden md:hidden">
-            {["/media/v03/ed/sci.webp", `${M}/c-hub.webp`, "/media/v03/ed/macro.webp", `${M}/c-blade.webp`].map((src, i) => (
-              <img key={src} src={src} alt="" data-a={`${i === 0 ? -1 : 0.04 + i * 0.22},${i === 0 ? 0 : 0.24 + i * 0.22}`} className="absolute inset-0 h-full w-full object-cover" style={css({ clipPath: inset("top") })} />
+            {ENG.map((src, i) => (
+              <img key={src} src={src.endsWith(".mp4") ? "/media/v03/apply/coat.webp" : src} alt="" data-a={`${i === 0 ? -1 : 0.04 + i * 0.22},${i === 0 ? 0 : 0.24 + i * 0.22}`} className="absolute inset-0 h-full w-full object-cover" style={css({ clipPath: inset("top") })} />
             ))}
           </div>
         </div>
