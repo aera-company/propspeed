@@ -188,8 +188,12 @@ export function EditorialR2({ lang }: { lang: Lang }) {
           {/* a faixa abaixo da linha d'água: começa em 56% da tela e sobe até o topo */}
           <div data-a="0.32,0.44" className="absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: "calc(56% - var(--t, 0) * 56%)" }}>
             <div data-a="0.072,0.168" className="absolute inset-0" style={css({ clipPath: "inset(0 0 calc((1 - var(--t, 0)) * 100%) 0)" })}>
-              <div data-a="0.44,1" className="absolute inset-x-0 top-0 h-[100svh]" style={{ transformOrigin: "52% 50%", transform: "scale(calc(1 + var(--t, 0) * 0.45))", filter: "brightness(calc(0.95 - var(--t, 0) * 0.45))" }}>
-                <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" className="h-full w-full object-cover" />
+              {/* plano aberto em vídeo: mar, superfície e a hélice pequena; depois mergulha no cubo */}
+              <div data-a="0.44,0.62" className="absolute inset-x-0 top-0 h-[100svh]" style={{ transformOrigin: "66% 57%", transform: "scale(calc(1 + var(--t, 0) * 1.9))" }}>
+                <Loop src="/media/v03/r5-fouled.mp4" poster="/media/v03/r5-fouled.webp" className="h-full w-full object-cover" />
+              </div>
+              <div data-a="0.52,1" className="absolute inset-x-0 top-0 h-[100svh]" style={{ transformOrigin: "52% 50%", transform: "scale(calc(1 + var(--t, 0) * 0.3))", filter: "brightness(calc(0.95 - var(--t, 0) * 0.45))" }}>
+                <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" data-a="0.53,0.62" className="h-full w-full object-cover" style={{ opacity: "var(--t, 0)" }} />
               </div>
               <svg viewBox="0 0 3200 40" preserveAspectRatio="none" className="ps-wave absolute left-0 top-[-1px] h-[2.6vw] min-h-[18px] w-[200%]" aria-hidden><path d={WAVE} fill={OFF} /></svg>
             </div>
