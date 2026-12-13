@@ -77,7 +77,7 @@ const css = (s: Record<string, string | number>) => s as CSSProperties;
 function Rise({ children, a, className = "" }: { children: ReactNode; a?: string; className?: string }) {
   return (
     <span className={`-mb-[0.22em] block overflow-hidden pb-[0.22em] ${className}`} data-a={a}>
-      <span className="block will-change-transform" style={{ transform: "translate3d(0, calc((1 - var(--t, 0)) * 108%), 0)" }}>{children}</span>
+      <span className="block will-change-transform" style={{ transform: "translate3d(0, calc((1 - var(--t, 0)) * 135%), 0)" }}>{children}</span>
     </span>
   );
 }
@@ -177,53 +177,59 @@ export function EditorialR2({ lang }: { lang: Lang }) {
         ))}
       </div>
 
-      {/* 01 · manifesto: a linha d'água atravessa a composição e "below" fica embaixo dela */}
-      <section data-scene style={{ background: OFF, color: INK, height: "260svh" }} className="relative">
+      {/* 01 + 02 · manifesto e the invisible cost numa cena só. A imagem é uma: o topo dela aparece sob a
+          linha d'água do "below"; depois a linha sobe e a mesma imagem toma a tela e segue em zoom. */}
+      <section data-scene style={{ background: OFF, color: INK, height: "640svh" }} className="relative">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <h2 className={`${mono} absolute inset-x-[3vw] top-[9vh] text-[clamp(64px,17.5vw,360px)]`}>
-            <Rise a="0.02,0.2">{t.m[0]}</Rise>
-            <Rise a="0.14,0.34" className="pl-[22vw] font-normal md:pl-[30vw]">{t.m[1]}</Rise>
+            <Rise a="0.006,0.06">{t.m[0]}</Rise>
+            <Rise a="0.042,0.1" className="pl-[22vw] font-normal md:pl-[30vw]">{t.m[1]}</Rise>
           </h2>
-          {/* abaixo da linha d'água: a hélice incrustada, em vídeo, com a onda em primeiro plano */}
-          <div data-a="0.24,0.56" className="absolute inset-x-0 bottom-0 top-[56%] overflow-hidden" style={css({ clipPath: "inset(0 0 calc((1 - var(--t, 0)) * 100%) 0)" })}>
-            <img src={`${M}/f-hub.webp`} alt="" className="absolute inset-x-0 bottom-0 h-[100svh] w-full object-cover" style={{ transform: "scale(calc(1.12 - var(--p, 0) * 0.12))", transformOrigin: "52% 78%" }} />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0b0c0e]/10 to-[#0b0c0e]/45" aria-hidden />
-            <svg viewBox="0 0 3200 40" preserveAspectRatio="none" className="ps-wave absolute left-0 top-[-1px] h-[2.6vw] min-h-[18px] w-[200%]" aria-hidden><path d={WAVE} fill={OFF} /></svg>
+          {/* a faixa abaixo da linha d'água: começa em 56% da tela e sobe até o topo */}
+          <div data-a="0.32,0.44" className="absolute inset-x-0 bottom-0 overflow-hidden" style={{ top: "calc(56% - var(--t, 0) * 56%)" }}>
+            <div data-a="0.072,0.168" className="absolute inset-0" style={css({ clipPath: "inset(0 0 calc((1 - var(--t, 0)) * 100%) 0)" })}>
+              <div data-a="0.44,1" className="absolute inset-x-0 top-0 h-[100svh]" style={{ transformOrigin: "52% 50%", transform: "scale(calc(1 + var(--t, 0) * 0.45))", filter: "brightness(calc(0.95 - var(--t, 0) * 0.45))" }}>
+                <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" className="h-full w-full object-cover" />
+              </div>
+              <svg viewBox="0 0 3200 40" preserveAspectRatio="none" className="ps-wave absolute left-0 top-[-1px] h-[2.6vw] min-h-[18px] w-[200%]" aria-hidden><path d={WAVE} fill={OFF} /></svg>
+            </div>
           </div>
-          <p className={`${mono} absolute inset-x-[3vw] top-[62%] text-[clamp(64px,17.5vw,360px)]`} style={{ color: OFF }}>
-            <Rise a="0.38,0.6">{t.m[2]}</Rise>
-          </p>
-          <p data-a="0.62,0.86" className="absolute bottom-[7vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.5vw,24px)] leading-[1.18] tracking-[-0.01em] md:bottom-auto md:left-auto md:right-[4vw] md:top-[66%] md:max-w-[20ch]" style={{ color: OFF, opacity: "var(--t, 0)", transform: "translate3d(0, calc((1 - var(--t, 0)) * 24px), 0)" }}>
-            {t.mBody}
-          </p>
-        </div>
-      </section>
-
-      {/* 02 · the invisible cost: macro em tela cheia e camadas que entram em escalas diferentes */}
-      <section data-scene style={{ background: INK, color: OFF, height: "430svh" }} className="relative">
-        <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" className="absolute inset-0 h-full w-full object-cover" style={{ transformOrigin: "52% 50%", transform: "scale(calc(1 + var(--p, 0) * 0.45))", filter: "brightness(calc(0.95 - var(--p, 0) * 0.45))" }} />
-          <h2 className={`${mono} absolute inset-x-[3vw] top-[12vh] text-[clamp(52px,13vw,270px)]`} data-a="0.0,0.12" style={{ transform: "translate3d(0, calc(var(--p, 0) * -40vh), 0)", opacity: "calc(1 - var(--p, 0) * 3)" }}>
-            <span className="block">{t.cTitle[0]}</span>
-            <span className="block pl-[18vw] font-normal">{t.cTitle[1]}</span>
-          </h2>
-          <p className={`${mono} absolute bottom-[4vh] left-[3vw] flex flex-wrap gap-x-[2.5vw] text-[clamp(34px,8.4vw,170px)]`}>
-            <Rise a="0.16,0.29">{t.cWords[0]}</Rise>
-            <Rise a="0.32,0.45" className="font-normal">{t.cWords[1]}</Rise>
-            <Rise a="0.48,0.61">{t.cWords[2]}</Rise>
-          </p>
-          <div data-a="0.6,0.72" className="absolute left-[4vw] top-[10vh] max-w-[30ch]" style={{ opacity: "var(--t, 0)" }}>
-            <p className="text-[clamp(15px,1.35vw,22px)] leading-[1.2]">{t.cFact}</p>
-            <p className="mt-3 text-[11px] opacity-55">{t.cSrc}</p>
-          </div>
-          {/* a superfície sobe e cobre o macro: o problema de baixo vira operação em cima */}
-          <div data-a="0.74,0.96" className="absolute inset-0" style={css({ clipPath: inset("top") })}>
-            <Loop src={`${V}/frea-w.mp4`} poster={`${V}/frea-w.webp`} className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />
-            <div className="absolute inset-0 bg-black/30" />
-            <p className="absolute inset-x-[4vw] bottom-[9vh] text-[clamp(34px,6.4vw,136px)] font-bold leading-[0.9] tracking-[-0.05em]">
-              {en ? "Unseen below." : "Invisível embaixo."}<br /><span className="font-normal">{en ? "Paid for above." : "Pago em cima."}</span>
+          {/* "below." e o texto do manifesto sobem com a linha e saem */}
+          <div data-a="0.32,0.42" className="pointer-events-none absolute inset-0" style={{ color: OFF, opacity: "calc(1 - var(--t, 0) * 1.4)", transform: "translate3d(0, calc(var(--t, 0) * -40vh), 0)" }}>
+            <p className={`${mono} absolute inset-x-[3vw] top-[62%] text-[clamp(64px,17.5vw,360px)]`}>
+              <Rise a="0.114,0.18">{t.m[2]}</Rise>
             </p>
-            <p className="absolute right-[4vw] top-[10vh] max-w-[24ch] text-right text-[clamp(15px,1.35vw,22px)] leading-[1.2]">{en ? "More drag means more throttle for the same speed. More fuel. More emissions. Less range." : "Mais arrasto pede mais aceleração para a mesma velocidade. Mais combustível. Mais emissões. Menos alcance."}</p>
+            <p data-a="0.186,0.258" className="absolute bottom-[7vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.5vw,24px)] leading-[1.18] tracking-[-0.01em] md:bottom-auto md:left-auto md:right-[4vw] md:top-[66%] md:max-w-[20ch]" style={{ opacity: "var(--t, 0)", transform: "translate3d(0, calc((1 - var(--t, 0)) * 24px), 0)" }}>
+              {t.mBody}
+            </p>
+          </div>
+
+          {/* the invisible cost, sobre a mesma imagem já em tela cheia */}
+          <div className="pointer-events-none absolute inset-0" style={{ color: OFF }}>
+            <div data-a="0.4,0.46" className="absolute inset-x-[3vw] top-[12vh]" style={{ opacity: "var(--t, 0)" }}>
+              <h2 data-a="0.5,0.57" className={`${mono} text-[clamp(52px,13vw,270px)]`} style={{ opacity: "calc(1 - var(--t, 0))", transform: "translate3d(0, calc(var(--t, 0) * -18vh), 0)" }}>
+                <span className="block">{t.cTitle[0]}</span>
+                <span className="block pl-[18vw] font-normal">{t.cTitle[1]}</span>
+              </h2>
+            </div>
+            <p className={`${mono} absolute bottom-[4vh] left-[3vw] flex flex-wrap gap-x-[2.5vw] text-[clamp(34px,8.4vw,170px)]`}>
+              <Rise a="0.53,0.6">{t.cWords[0]}</Rise>
+              <Rise a="0.62,0.69" className="font-normal">{t.cWords[1]}</Rise>
+              <Rise a="0.71,0.78">{t.cWords[2]}</Rise>
+            </p>
+            <div data-a="0.776,0.843" className="absolute left-[4vw] top-[10vh] max-w-[30ch]" style={{ opacity: "var(--t, 0)" }}>
+              <p className="text-[clamp(15px,1.35vw,22px)] leading-[1.2]">{t.cFact}</p>
+              <p className="mt-3 text-[11px] opacity-55">{t.cSrc}</p>
+            </div>
+            {/* a superfície sobe e cobre o macro: o problema de baixo vira operação em cima */}
+            <div data-a="0.854,0.978" className="absolute inset-0" style={css({ clipPath: inset("top") })}>
+              <Loop src={`${V}/frea-w.mp4`} poster={`${V}/frea-w.webp`} className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />
+              <div className="absolute inset-0 bg-black/30" />
+              <p className="absolute inset-x-[4vw] bottom-[9vh] text-[clamp(34px,6.4vw,136px)] font-bold leading-[0.9] tracking-[-0.05em]">
+                {en ? "Unseen below." : "Invisível embaixo."}<br /><span className="font-normal">{en ? "Paid for above." : "Pago em cima."}</span>
+              </p>
+              <p className="absolute right-[4vw] top-[10vh] max-w-[24ch] text-right text-[clamp(15px,1.35vw,22px)] leading-[1.2]">{en ? "More drag means more throttle for the same speed. More fuel. More emissions. Less range." : "Mais arrasto pede mais aceleração para a mesma velocidade. Mais combustível. Mais emissões. Menos alcance."}</p>
+            </div>
           </div>
         </div>
       </section>
