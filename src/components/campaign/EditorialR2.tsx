@@ -69,8 +69,8 @@ const T = {
 
 // linha d'água: silhueta de onda que corre na horizontal (o SVG tem o dobro da largura e repete)
 const WAVE = (() => { let d = "M0,0 L3200,0 L3200,20"; for (let x = 3200; x > 0; x -= 200) d += ` Q${x - 50},${(x / 200) % 2 ? 36 : 4} ${x - 100},20 T${x - 200},20`; return d + " Z"; })();
-// engineering: duas cenas reais de aplicação (vídeo oficial da Propspeed Brasil) e duas fotos da campanha
-const ENG = ["/media/v03/apply/sand.webp", "/media/v03/apply/clearcoat.mp4", "/media/v03/ed/macro.webp", "/media/v03/r2/c-blade.webp"];
+// engineering: duas imagens de aplicação geradas a partir das cenas reais do vídeo oficial, e duas fotos da campanha
+const ENG = ["/media/v03/apply/prep.webp", "/media/v03/apply/clearcoat.webp", "/media/v03/ed/macro.webp", "/media/v03/r2/c-blade.webp"];
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const css = (s: Record<string, string | number>) => s as CSSProperties;
 // palavra que sobe de dentro de uma máscara
