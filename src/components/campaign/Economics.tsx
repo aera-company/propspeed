@@ -60,11 +60,26 @@ export function Economics({ lang }: { lang: Lang }) {
   const net = gross - cost * vessels;
   const co2 = (savedL * CO2_PER_L) / 1000;
   const shown = Math.min(vessels, 60);
+  // hélice em traço: cada mudança nos controles dá um empurrão de giro
+  const [spin, setSpin] = useState(0);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    setSpin((v) => v + 48);
+  }, [n, hours, burn, price, pct, cost, fleet]);
   const tab = (on: boolean) => `border-b-2 pb-1 text-[clamp(15px,1.3vw,20px)] font-bold transition-colors ${on ? "border-[#fddd2a] text-[#efeee9]" : "border-transparent text-[#efeee9]/45 hover:text-[#efeee9]/80"}`;
 
   return (
     <section style={{ background: "#0b0c0e", color: "#efeee9" }} className="relative overflow-hidden px-[4vw] pb-[14vh] pt-[14vh]" data-v="0.8">
-      <h2 className="max-w-[11ch] text-[clamp(44px,9.5vw,200px)] font-bold leading-[0.84] tracking-[-0.06em]">
+      <svg viewBox="0 0 200 200" className="pointer-events-none absolute right-[-6vw] top-[6vh] w-[52vw] opacity-40 md:right-[5vw] md:top-[9vh] md:w-[27vw] md:opacity-90" style={{ transform: `rotate(${spin}deg)`, transition: "transform 1.4s cubic-bezier(0.16, 0.8, 0.2, 1)" }} aria-hidden>
+        <g fill="none" stroke="#efeee9" strokeWidth="0.7" vectorEffect="non-scaling-stroke">
+          {[0, 72, 144, 216, 288].map((r) => (
+            <path key={r} transform={`rotate(${r} 100 100)`} d="M100 88 C 72 78, 52 44, 86 10 C 122 6, 134 48, 110 90" />
+          ))}
+          <circle cx="100" cy="100" r="13" /><circle cx="100" cy="100" r="4" />
+        </g>
+      </svg>
+      <h2 className="relative max-w-[11ch] text-[clamp(44px,9.5vw,200px)] font-bold leading-[0.84] tracking-[-0.06em]">
         {fleet ? (en ? "How much is your fleet losing?" : "Quanto a sua frota está perdendo?") : (en ? "How much is your boat losing?" : "Quanto o seu barco está perdendo?")}
       </h2>
 

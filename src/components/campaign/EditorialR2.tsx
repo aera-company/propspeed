@@ -67,12 +67,14 @@ const T = {
   },
 } as const;
 
+// linha d'água: silhueta de onda que corre na horizontal (o SVG tem o dobro da largura e repete)
+const WAVE = (() => { let d = "M0,0 L3200,0 L3200,20"; for (let x = 3200; x > 0; x -= 200) d += ` Q${x - 50},${(x / 200) % 2 ? 36 : 4} ${x - 100},20 T${x - 200},20`; return d + " Z"; })();
 const ease = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const css = (s: Record<string, string | number>) => s as CSSProperties;
 // palavra que sobe de dentro de uma máscara
 function Rise({ children, a, className = "" }: { children: ReactNode; a?: string; className?: string }) {
   return (
-    <span className={`block overflow-hidden ${className}`} data-a={a}>
+    <span className={`-mb-[0.22em] block overflow-hidden pb-[0.22em] ${className}`} data-a={a}>
       <span className="block will-change-transform" style={{ transform: "translate3d(0, calc((1 - var(--t, 0)) * 108%), 0)" }}>{children}</span>
     </span>
   );
@@ -163,28 +165,36 @@ export function EditorialR2({ lang }: { lang: Lang }) {
   const places = ["Auckland", "Florida", "Milan", "Florianópolis", "Uruguay", "Argentina", "Chile", "Colombia", "Venezuela", "Panama"];
   return (
     <div ref={root}>
-      {/* credenciais verificadas: uma linha */}
-      <div style={{ background: OFF, color: INK }} className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-[4vw] py-6 text-[clamp(13px,1.1vw,17px)]">
-        {t.cred.map((c, i) => <span key={c} className={i < 2 ? "font-bold" : "opacity-60"}>{c}</span>)}
+      {/* a Propspeed em quatro números verificados */}
+      <div style={{ background: OFF, color: INK }} className="grid grid-cols-2 gap-y-10 px-[4vw] pb-[9vh] pt-[11vh] md:grid-cols-4" data-v="0.7">
+        {([["1999", en ? "Protecting what works under water since then." : "Protegendo o que trabalha embaixo d'água desde então."], ["60+", en ? "Countries where it is distributed." : "Países onde é distribuído."], ["75 µm", en ? "Of clear silicone over the yellow primer. That is the whole coating." : "De silicone transparente sobre o primer amarelo. O revestimento é só isso."], ["0", en ? "Biocides. Foul-release, not antifoul." : "Biocidas. Foul-release, não antifouling."]] as const).map(([n, d], i) => (
+          <div key={n} className="border-t border-[#0b0c0e]/25 pr-[2vw] pt-4">
+            <p className="whitespace-nowrap text-[clamp(44px,7vw,150px)] font-bold leading-[0.86] tracking-[-0.06em]"><Rise><span style={{ transitionDelay: `${i * 70}ms` }}>{n}</span></Rise></p>
+            <p className="mt-4 max-w-[22ch] text-[clamp(13px,1.1vw,18px)] leading-snug opacity-70">{d}</p>
+          </div>
+        ))}
       </div>
 
       {/* 01 · manifesto: a linha d'água atravessa a composição e "below" fica embaixo dela */}
       <section data-scene style={{ background: OFF, color: INK, height: "260svh" }} className="relative">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <div className="absolute inset-x-0 bottom-0 top-[58%] origin-top" data-a="0.3,0.62" style={{ background: GREY, transform: "scaleY(var(--t, 0))" }} aria-hidden />
           <h2 className={`${mono} absolute inset-x-[3vw] top-[9vh] text-[clamp(64px,17.5vw,360px)]`}>
             <Rise a="0.02,0.2">{t.m[0]}</Rise>
             <Rise a="0.14,0.34" className="pl-[22vw] font-normal md:pl-[30vw]">{t.m[1]}</Rise>
           </h2>
-          <div className="absolute inset-x-0 top-[58%] h-px origin-left" data-a="0.26,0.5" style={{ background: INK, transform: "scaleX(var(--t, 0))" }} aria-hidden />
-          <p className={`${mono} absolute inset-x-[3vw] top-[60%] text-[clamp(64px,17.5vw,360px)]`}>
-            <Rise a="0.36,0.58">{t.m[2]}</Rise>
+          <img src={`${M}/f-hub.webp`} alt="" data-a="0.18,0.4" className="absolute right-[7vw] top-[12vh] w-[22vw] md:w-[11vw]" style={css({ clipPath: inset("bottom"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * 60px), 0)" })} />
+          {/* abaixo da linha d'água: a hélice incrustada, em vídeo, com a onda em primeiro plano */}
+          <div data-a="0.24,0.56" className="absolute inset-x-0 bottom-0 top-[56%] overflow-hidden" style={css({ clipPath: "inset(0 0 calc((1 - var(--t, 0)) * 100%) 0)" })}>
+            <Loop src="/media/v03/r5-fouled.mp4" poster="/media/v03/r5-fouled.webp" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "66% 58%", transform: "scale(calc(1.5 - var(--p, 0) * 0.35))", transformOrigin: "66% 58%" }} />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0b0c0e]/10 to-[#0b0c0e]/45" aria-hidden />
+            <svg viewBox="0 0 3200 40" preserveAspectRatio="none" className="ps-wave absolute left-0 top-[-1px] h-[2.6vw] min-h-[18px] w-[200%]" aria-hidden><path d={WAVE} fill={OFF} /></svg>
+          </div>
+          <p className={`${mono} absolute inset-x-[3vw] top-[62%] text-[clamp(64px,17.5vw,360px)]`} style={{ color: OFF }}>
+            <Rise a="0.38,0.6">{t.m[2]}</Rise>
           </p>
-          {/* fotografias técnicas pequenas, fora do eixo */}
-          <img src={`${M}/f-algae.webp`} alt="" data-a="0.18,0.4" className="absolute right-[7vw] top-[12vh] w-[22vw] md:w-[11vw]" style={css({ clipPath: inset("bottom"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * 60px), 0)" })} />
-          <img src="/media/v03/ed/macro.webp" alt="" data-a="0.3,0.52" className="absolute left-[5vw] top-[41%] w-[30vw] md:w-[15vw]" style={css({ clipPath: inset("right"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * -90px), 0)" })} />
-          <img src={`${M}/c-hub.webp`} alt="" data-a="0.5,0.74" className="absolute bottom-[-6vh] right-[6vw] z-10 w-[34vw] md:right-[27vw] md:w-[17vw]" style={css({ clipPath: inset("top"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * 140px), 0)" })} />
-          <p data-a="0.62,0.86" className="absolute bottom-[7vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.5vw,24px)] leading-[1.18] tracking-[-0.01em] md:bottom-auto md:left-auto md:right-[4vw] md:top-[63%] md:max-w-[20ch]" style={{ opacity: "var(--t, 0)", transform: "translate3d(0, calc((1 - var(--t, 0)) * 24px), 0)" }}>
+          <img src={`${M}/f-blade.webp`} alt="" data-a="0.5,0.72" className="absolute bottom-[-7vh] right-[6vw] z-10 w-[30vw] md:right-[25vw] md:w-[15vw]" style={css({ clipPath: inset("top"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * 140px), 0)" })} />
+          <img src={`${M}/f-algae.webp`} alt="" data-a="0.58,0.8" className="absolute bottom-[10vh] left-[44vw] hidden w-[8vw] md:block" style={css({ clipPath: inset("left"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * -80px), 0)" })} />
+          <p data-a="0.62,0.86" className="absolute bottom-[7vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.5vw,24px)] leading-[1.18] tracking-[-0.01em] md:bottom-auto md:left-auto md:right-[4vw] md:top-[66%] md:max-w-[20ch]" style={{ color: OFF, opacity: "var(--t, 0)", transform: "translate3d(0, calc((1 - var(--t, 0)) * 24px), 0)" }}>
             {t.mBody}
           </p>
         </div>
@@ -193,7 +203,10 @@ export function EditorialR2({ lang }: { lang: Lang }) {
       {/* 02 · the invisible cost: macro em tela cheia e camadas que entram em escalas diferentes */}
       <section data-scene style={{ background: INK, color: OFF, height: "430svh" }} className="relative">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" className="absolute inset-0 h-full w-full object-cover" style={{ transform: "scale(calc(1.25 - var(--p, 0) * 0.25))", filter: "brightness(calc(0.95 - var(--p, 0) * 0.5))" }} />
+          <div data-a="0,0.14" className="absolute inset-0">
+            <Loop src="/media/v03/r5-fouled.mp4" poster="/media/v03/r5-fouled.webp" className="h-full w-full object-cover" style={{ transformOrigin: "66% 57%", transform: "scale(calc(1.15 + var(--t, 0) * 1.7))" }} />
+          </div>
+          <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" data-a="0.07,0.16" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: "var(--t, 0)", transform: "scale(calc(1.25 - var(--p, 0) * 0.25))", filter: "brightness(calc(0.95 - var(--p, 0) * 0.5))" }} />
           <h2 className={`${mono} absolute inset-x-[3vw] top-[12vh] text-[clamp(52px,13vw,270px)]`} data-a="0.0,0.12" style={{ transform: "translate3d(0, calc(var(--p, 0) * -40vh), 0)", opacity: "calc(1 - var(--p, 0) * 3)" }}>
             <span className="block">{t.cTitle[0]}</span>
             <span className="block pl-[18vw] font-normal">{t.cTitle[1]}</span>
@@ -245,7 +258,7 @@ export function EditorialR2({ lang }: { lang: Lang }) {
             </ol>
           </div>
           <div className="relative hidden md:block">
-            {[`${M}/bronze.webp`, `${M}/coat-detail-cgi.webp`, "/media/v03/ed/macro.webp", `${M}/c-blade.webp`].map((src, i) => (
+            {["/media/v03/ed/sci.webp", `${M}/c-hub.webp`, "/media/v03/ed/macro.webp", `${M}/c-blade.webp`].map((src, i) => (
               <div key={src} data-a={`${i === 0 ? -1 : 0.04 + i * 0.22},${i === 0 ? 0 : 0.24 + i * 0.22}`} className="absolute inset-y-[9vh] overflow-hidden shadow-[0_40px_90px_rgba(11,12,14,0.28)]"
                 style={{ left: `${i * 5}%`, right: `${(3 - i) * 5}%`, top: `${9 + i * 2.5}vh`, bottom: `${9 + (3 - i) * 2.5}vh`, transform: "translate3d(0, calc((1 - var(--t, 0)) * 112vh), 0)" }}>
                 <img src={src} alt="" className="h-full w-full object-cover" style={{ transform: "scale(calc(1.18 - var(--t, 0) * 0.18))" }} />
@@ -253,7 +266,7 @@ export function EditorialR2({ lang }: { lang: Lang }) {
             ))}
           </div>
           <div className="relative -mx-[4vw] overflow-hidden md:hidden">
-            {[`${M}/bronze.webp`, `${M}/coat-detail-cgi.webp`, "/media/v03/ed/macro.webp", `${M}/c-blade.webp`].map((src, i) => (
+            {["/media/v03/ed/sci.webp", `${M}/c-hub.webp`, "/media/v03/ed/macro.webp", `${M}/c-blade.webp`].map((src, i) => (
               <img key={src} src={src} alt="" data-a={`${i === 0 ? -1 : 0.04 + i * 0.22},${i === 0 ? 0 : 0.24 + i * 0.22}`} className="absolute inset-0 h-full w-full object-cover" style={css({ clipPath: inset("top") })} />
             ))}
           </div>
@@ -321,24 +334,26 @@ export function EditorialR2({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {/* 05 · impact: três números gigantes, um por batida; o fundo troca com a narrativa */}
-      <section data-scene style={{ height: "420svh" }} className="relative">
-        <div className="sticky top-0 h-[100svh] overflow-hidden" style={{ background: OFF }}>
+      {/* 05 · impact: uma tela presa, três colunas que trabalham em tempos próprios */}
+      <section data-scene style={{ background: BLACK, color: OFF, height: "320svh" }} className="relative">
+        <div className="sticky top-0 grid h-[100svh] grid-rows-3 overflow-hidden md:grid-cols-3 md:grid-rows-1">
           {beats.map((b, i) => {
-            const a = i / 3, z = (i + 1) / 3;
+            const a = 0.04 + i * 0.3;
             return (
-              <div key={b.k} data-a={`${i === 0 ? -1 : a - 0.06},${i === 0 ? 0 : a + 0.06}`} className="absolute inset-0 flex flex-col justify-between px-[4vw] py-[9vh]"
-                style={css({ background: b.bg, color: b.fg, clipPath: i === 0 ? "none" : inset("top") })}>
-                <p className="max-w-[16ch] text-[clamp(20px,2.4vw,44px)] font-bold leading-[0.98] tracking-[-0.03em]">{b.k}</p>
-                <p className={`${mono} whitespace-nowrap text-[clamp(72px,21vw,440px)]`}>
-                  <span data-a={`${a + 0.02},${z - 0.1}`} data-num={b.n} data-loc={loc}>0</span>
-                  <span className="font-normal">{b.post}</span>
-                </p>
-                <div className="grid gap-3 md:grid-cols-[1fr_38vw]">
-                  <span />
-                  <div data-a={`${a + 0.1},${z - 0.06}`} style={{ opacity: "var(--t, 0)" }}>
-                    <p className="text-[clamp(15px,1.35vw,22px)] leading-[1.22]">{b.d}</p>
-                    <p className="mt-3 text-[11px] opacity-55">{b.s}</p>
+              <div key={b.k} data-a={`${i === 0 ? -1 : a - 0.04},${i === 0 ? 0 : a + 0.1}`} className="relative overflow-hidden border-white/15 md:border-l" style={css({ clipPath: i === 0 ? "none" : inset("top") })}>
+                <img src={[`${M}/f-hub.webp`, "/media/v03/ed/pwr.webp", `${M}/c-hub.webp`][i]} alt="" className="absolute inset-0 h-full w-full object-cover" style={{ filter: "brightness(0.42) saturate(0.85)", transform: "scale(calc(1.25 - var(--p, 0) * 0.2))" }} />
+                <div className="relative flex h-full flex-col justify-between p-[3vw] md:py-[9vh]">
+                  <p className="max-w-[14ch] text-[clamp(15px,1.7vw,30px)] font-bold leading-[1] tracking-[-0.03em]">{b.k}</p>
+                  <div>
+                    <p className={`${mono} whitespace-nowrap text-[clamp(44px,6.4vw,136px)]`}>
+                      <span data-a={`${a},${a + 0.22}`} data-num={b.n} data-loc={loc}>0</span>
+                      <span className="font-normal">{b.post}</span>
+                    </p>
+                    <div data-a={`${a + 0.08},${a + 0.26}`} className="mt-[2vh] hidden md:block" style={{ opacity: "var(--t, 0)" }}>
+                      <p className="max-w-[34ch] text-[clamp(13px,1.05vw,17px)] leading-[1.25] opacity-90">{b.d}</p>
+                      <p className="mt-3 text-[11px] opacity-60">{b.s}</p>
+                    </div>
+                    <p className="mt-1 max-w-[44ch] text-[11px] leading-snug opacity-75 md:hidden">{b.s}</p>
                   </div>
                 </div>
               </div>
