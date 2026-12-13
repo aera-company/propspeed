@@ -184,18 +184,15 @@ export function EditorialR2({ lang }: { lang: Lang }) {
             <Rise a="0.02,0.2">{t.m[0]}</Rise>
             <Rise a="0.14,0.34" className="pl-[22vw] font-normal md:pl-[30vw]">{t.m[1]}</Rise>
           </h2>
-          <img src={`${M}/f-hub.webp`} alt="" data-a="0.18,0.4" className="absolute right-[7vw] top-[12vh] w-[22vw] md:w-[11vw]" style={css({ clipPath: inset("bottom"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * 60px), 0)" })} />
           {/* abaixo da linha d'água: a hélice incrustada, em vídeo, com a onda em primeiro plano */}
           <div data-a="0.24,0.56" className="absolute inset-x-0 bottom-0 top-[56%] overflow-hidden" style={css({ clipPath: "inset(0 0 calc((1 - var(--t, 0)) * 100%) 0)" })}>
-            <Loop src="/media/v03/r5-fouled.mp4" poster="/media/v03/r5-fouled.webp" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "66% 58%", transform: "scale(calc(1.5 - var(--p, 0) * 0.35))", transformOrigin: "66% 58%" }} />
+            <img src={`${M}/f-hub.webp`} alt="" className="absolute inset-x-0 bottom-0 h-[100svh] w-full object-cover" style={{ transform: "scale(calc(1.12 - var(--p, 0) * 0.12))", transformOrigin: "52% 78%" }} />
             <div className="absolute inset-0 bg-gradient-to-b from-[#0b0c0e]/10 to-[#0b0c0e]/45" aria-hidden />
             <svg viewBox="0 0 3200 40" preserveAspectRatio="none" className="ps-wave absolute left-0 top-[-1px] h-[2.6vw] min-h-[18px] w-[200%]" aria-hidden><path d={WAVE} fill={OFF} /></svg>
           </div>
           <p className={`${mono} absolute inset-x-[3vw] top-[62%] text-[clamp(64px,17.5vw,360px)]`} style={{ color: OFF }}>
             <Rise a="0.38,0.6">{t.m[2]}</Rise>
           </p>
-          <img src={`${M}/f-blade.webp`} alt="" data-a="0.5,0.72" className="absolute bottom-[-7vh] right-[6vw] z-10 w-[30vw] md:right-[25vw] md:w-[15vw]" style={css({ clipPath: inset("top"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * 140px), 0)" })} />
-          <img src={`${M}/f-algae.webp`} alt="" data-a="0.58,0.8" className="absolute bottom-[10vh] left-[44vw] hidden w-[8vw] md:block" style={css({ clipPath: inset("left"), transform: "translate3d(0, calc((0.5 - var(--p, 0)) * -80px), 0)" })} />
           <p data-a="0.62,0.86" className="absolute bottom-[7vh] left-[4vw] max-w-[26ch] text-[clamp(16px,1.5vw,24px)] leading-[1.18] tracking-[-0.01em] md:bottom-auto md:left-auto md:right-[4vw] md:top-[66%] md:max-w-[20ch]" style={{ color: OFF, opacity: "var(--t, 0)", transform: "translate3d(0, calc((1 - var(--t, 0)) * 24px), 0)" }}>
             {t.mBody}
           </p>
@@ -205,17 +202,11 @@ export function EditorialR2({ lang }: { lang: Lang }) {
       {/* 02 · the invisible cost: macro em tela cheia e camadas que entram em escalas diferentes */}
       <section data-scene style={{ background: INK, color: OFF, height: "430svh" }} className="relative">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
-          <div data-a="0,0.14" className="absolute inset-0">
-            <Loop src="/media/v03/r5-fouled.mp4" poster="/media/v03/r5-fouled.webp" className="h-full w-full object-cover" style={{ transformOrigin: "66% 57%", transform: "scale(calc(1.15 + var(--t, 0) * 1.7))" }} />
-          </div>
-          <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" data-a="0.07,0.16" className="absolute inset-0 h-full w-full object-cover" style={{ opacity: "var(--t, 0)", transform: "scale(calc(1.25 - var(--p, 0) * 0.25))", filter: "brightness(calc(0.95 - var(--p, 0) * 0.5))" }} />
+          <img src={`${M}/f-hub.webp`} alt="Propeller hub covered in barnacles and slime" className="absolute inset-0 h-full w-full object-cover" style={{ transformOrigin: "52% 50%", transform: "scale(calc(1 + var(--p, 0) * 0.45))", filter: "brightness(calc(0.95 - var(--p, 0) * 0.45))" }} />
           <h2 className={`${mono} absolute inset-x-[3vw] top-[12vh] text-[clamp(52px,13vw,270px)]`} data-a="0.0,0.12" style={{ transform: "translate3d(0, calc(var(--p, 0) * -40vh), 0)", opacity: "calc(1 - var(--p, 0) * 3)" }}>
             <span className="block">{t.cTitle[0]}</span>
             <span className="block pl-[18vw] font-normal">{t.cTitle[1]}</span>
           </h2>
-          <img src={`${M}/f-wide.webp`} alt="" data-a="0.13,0.32" className="absolute right-[-3vw] top-[9vh] w-[78vw] md:w-[58vw]" style={css({ clipPath: inset("center") })} />
-          <img src={`${M}/f-blade.webp`} alt="" data-a="0.29,0.46" className="absolute bottom-[14vh] left-[6vw] w-[36vw] md:left-[12vw] md:w-[21vw]" style={css({ clipPath: inset("top"), transform: "translate3d(0, calc((0.6 - var(--p, 0)) * 120px), 0)" })} />
-          <img src={`${M}/f-algae.webp`} alt="" data-a="0.42,0.58" className="absolute right-[8vw] top-[46%] w-[24vw] md:right-[20vw] md:w-[12vw]" style={css({ clipPath: inset("left"), transform: "translate3d(0, calc((0.6 - var(--p, 0)) * -160px), 0)" })} />
           <p className={`${mono} absolute bottom-[4vh] left-[3vw] flex flex-wrap gap-x-[2.5vw] text-[clamp(34px,8.4vw,170px)]`}>
             <Rise a="0.16,0.29">{t.cWords[0]}</Rise>
             <Rise a="0.32,0.45" className="font-normal">{t.cWords[1]}</Rise>
